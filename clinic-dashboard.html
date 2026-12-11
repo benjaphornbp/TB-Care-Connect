@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TB Care Connect — แดชบอร์ดคลินิก</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    document.documentElement.classList.add("auth-checking");
+  </script>
+  <script src="js/staff-auth.js"></script>
+  <script>
+    if (window.TBCareAuth && window.TBCareAuth.requireStaffSession("staff-login.html")) {
+      document.documentElement.classList.remove("auth-checking");
+    }
+  </script>
+</head>
+<body data-page-title-key="title.clinic">
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container site-nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">TB</span>
+        <span class="brand__text" data-i18n="nav.brand">TB Care Connect</span>
+      </a>
+      <div class="nav-actions">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html" data-i18n="nav.home">หน้าหลัก</a>
+          <a class="nav-link" href="patient.html" data-i18n="nav.patient">พอร์ทัลผู้ป่วย</a>
+          <a class="nav-link nav-link--active" href="clinic-dashboard.html" data-i18n="nav.clinic">แดชบอร์ดคลินิก</a>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="ตัวเลือกภาษา">
+          <button type="button" class="lang-btn lang-btn--active" data-lang-switch="th" aria-pressed="true">TH</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="hero-header-flex">
+        <div class="hero-header-copy">
+          <span class="eyebrow" data-i18n="clinic.eyebrow">คลินิกวัณโรค · สูตรยา 2HRZE / 4HR</span>
+          <h1 data-i18n="clinic.h1">แดชบอร์ดคลินิก (Clinic Dashboard)</h1>
+          <p class="page-header__lead" data-i18n="clinic.lead">
+            ดูผลตรวจความปลอดภัย อาการที่ผู้ป่วยรายงาน และสรุปข้อมูลเบื้องต้นได้ในที่เดียว
+          </p>
+        </div>
+        <div class="hero-badge-illus" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="10" width="36" height="44" rx="8" fill="#e8f1eb"/>
+            <path d="M24 10h16v6H24z" fill="#ffffff"/>
+            <path d="M22 30h20M22 38h14" stroke="#2b5440" stroke-width="2.6"/>
+            <circle cx="44" cy="44" r="9" fill="#fdf5e2" stroke="#936f33"/>
+            <path d="M40 44l3 3 5-5" stroke="#2b5440" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="notice-banner" aria-label="Educational Safety Notice">
+        <p class="notice-banner__title" data-i18n="clinic.notice_title">ต้นแบบเพื่อการศึกษาเท่านั้น (ข้อมูลจำลอง)</p>
+        <p data-i18n="clinic.notice_short">
+          แสดงเฉพาะข้อมูลจำลองจาก localStorage ไม่ใช่เครื่องมือวินิจฉัยโรค และไม่แนะนำให้หยุดยาเอง
+        </p>
+        <details class="read-more-toggle">
+          <summary class="read-more-toggle__summary" data-i18n="common.read_more">อ่านเพิ่มเติม (รายละเอียดความปลอดภัย)</summary>
+          <div class="read-more-toggle__body" data-i18n-html="clinic.notice_body">
+            <strong>ต้นแบบเพื่อการศึกษาเท่านั้น:</strong> แดชบอร์ดนี้แสดงเฉพาะข้อมูลจำลอง ไม่ใช่เครื่องมือตัดสินใจทางคลินิก ไม่วินิจฉัยอาการไม่พึงประสงค์จากยา (ADRs) และไม่แนะนำให้หยุดหรือปรับเปลี่ยนยาวัณโรค ข้อมูลที่ผู้ป่วยรายงานถูกแยกออกจากการประเมินทางคลินิกอย่างเด็ดขาด
+          </div>
+        </details>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <section id="staff-session-bar" class="staff-session-bar" aria-label="Demo Staff Session">
+        <div class="staff-session-bar__info">
+          <span class="staff-session-bar__label" data-i18n="auth.session_label">ผู้ใช้งานปัจจุบัน (จำลอง):</span>
+          <span id="staff-display-name" class="staff-session-bar__name">—</span>
+          <span id="staff-role-badge" class="badge badge--clinician">—</span>
+          <span id="staff-id-display" class="staff-session-bar__id">—</span>
+        </div>
+        <button type="button" id="staff-logout-btn" class="btn btn--secondary btn--sm" data-i18n="auth.logout_btn">
+          ออกจากระบบ
+        </button>
+      </section>
+
+      <section class="card dashboard-toolbar" aria-label="Synthetic Case Selector">
+        <div class="dashboard-toolbar__control">
+          <label class="field-label" for="case-select" data-i18n="clinic.case_select_label">1. เลือกรายงานอาการจากผู้ป่วยจำลอง (จาก localStorage)</label>
+          <select id="case-select" name="case_select">
+            <option value="" data-i18n="clinic.case_none">-- ยังไม่มีรายงานอาการที่บันทึกไว้ --</option>
+          </select>
+        </div>
+        <span id="reports-count-pill" class="status-pill" data-i18n="clinic.preview_pill">เชื่อมต่อ localStorage (tb_care_symptom_reports)</span>
+      </section>
+
+      <div id="reports-feedback" class="reports-feedback" role="status" aria-live="polite"></div>
+      <div id="saved-reports-list" class="reports-list-wrap"></div>
+
+      <!-- 1. Prominent Safety Status Hero Card (Top of Dashboard) -->
+      <section id="safety-hero-card" class="card card--elevated safety-hero-card" aria-label="Deterministic Safety Check">
+        <div class="card__header">
+          <div class="card__title-group">
+            <h2 data-i18n="clinic.sec3_title">การตรวจความปลอดภัยตามเกณฑ์ที่กำหนด (Safety Status)</h2>
+            <p class="card__subtitle card__subtitle--compact" data-i18n="clinic.sec3_sub">
+              ประเมินตามเกณฑ์ความปลอดภัยที่ผ่านการทบทวนทางคลินิกแล้วเท่านั้น (AI ไม่ได้สร้างเกณฑ์ขึ้นเอง)
+            </p>
+          </div>
+          <span id="sec3-badge" class="badge badge--rules" data-i18n="clinic.sec3_badge">ยังไม่ได้ดำเนินการ</span>
+        </div>
+        <div id="view-safety-result" class="safety-hero-body">
+          <div class="safety-hero-empty">
+            <p>
+              <strong data-i18n="clinic.safety_status_label">สถานะความปลอดภัย:</strong>
+              <span class="status-pill" data-i18n="clinic.safety_status_pill">ยังไม่ได้ดำเนินการ (Not yet performed)</span>
+            </p>
+            <p data-i18n-html="clinic.safety_rule_html">
+              <strong>สถานะการตรวจความปลอดภัย:</strong> กรุณาเลือกรายงานด้านบนเพื่อตรวจตามเกณฑ์ <code>check_safety_rules</code>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Patient Symptom Timeline & Symptom Trend -->
+      <section id="patient-timeline-section" class="card timeline-card" aria-label="Longitudinal Patient Symptom Timeline" hidden>
+        <div class="card__header">
+          <div class="card__title-group">
+            <h2 data-i18n="clinic.timeline_title">ติดตามอาการต่อเนื่องตามรายผู้ป่วย (Patient Symptom Timeline)</h2>
+            <p class="card__subtitle card__subtitle--compact" data-i18n="clinic.timeline_sub">
+              ประวัติการรายงานอาการตามลำดับเวลาแยกตามรหัสผู้ป่วยจำลอง แต่ละรายงานแสดงผลการตรวจความปลอดภัยแยกกัน
+            </p>
+          </div>
+          <span id="timeline-patient-badge" class="badge badge--patient" data-i18n="clinic.timeline_badge">ประวัติที่ผู้ป่วยรายงาน</span>
+        </div>
+
+        <div class="timeline-controls">
+          <div class="timeline-controls__select">
+            <label class="field-label" for="timeline-patient-select" data-i18n="clinic.timeline_patient_label">เลือกรหัสผู้ป่วยจำลอง</label>
+            <select id="timeline-patient-select" name="timeline_patient_select"></select>
+          </div>
+          <div id="timeline-patient-meta" class="timeline-patient-meta"></div>
+        </div>
+
+        <div id="patient-trend-panel" class="trend-panel"></div>
+        <ol id="patient-timeline-list" class="timeline-list"></ol>
+      </section>
+
+      <!-- 3. Clinical Details: Patient-Reported vs AI-Generated Summary -->
+      <div class="dashboard-grid dashboard-grid--clinical">
+        <section class="card clinical-card clinical-card--patient" aria-label="Patient-Reported Information">
+          <div class="card__header">
+            <div class="card__title-group">
+              <h2 data-i18n="clinic.sec2_title">ข้อมูลที่ผู้ป่วยรายงาน (Patient-Reported Information)</h2>
+              <p class="card__subtitle card__subtitle--compact" data-i18n="clinic.sec2_sub">
+                ข้อมูลดิบจากพอร์ทัลผู้ป่วยโดยไม่ดัดแปลง
+              </p>
+            </div>
+            <span class="badge badge--patient" data-i18n="clinic.sec2_badge">แหล่งข้อมูล: ผู้ป่วย</span>
+          </div>
+
+          <div class="clinical-subblock">
+            <h3 class="clinical-subblock__title" data-i18n="clinic.sub_patient_info">ข้อมูลผู้ป่วยและรายงาน (Patient Information)</h3>
+            <dl class="data-list data-list--compact">
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_patient_id">รหัสผู้ป่วย (ข้อมูลจำลอง)</dt>
+                <dd id="view-patient-id" data-i18n="clinic.dd_patient_id">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_phase">ระยะการรักษาวัณโรค</dt>
+                <dd id="view-treatment-phase" data-i18n="clinic.dd_phase">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_report_id">รหัสรายงาน (Report ID)</dt>
+                <dd id="view-report-id" class="mono-text" data-i18n="clinic.no_selection_placeholder">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_submitted_at">วันเวลาที่ส่งรายงาน</dt>
+                <dd id="view-report-timestamp" data-i18n="clinic.no_selection_placeholder">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="clinical-subblock">
+            <h3 class="clinical-subblock__title" data-i18n="clinic.sub_reported_symptoms">อาการที่รายงาน (Reported Symptoms)</h3>
+            <dl class="data-list">
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_symptoms">อาการที่ผู้ป่วยรายงาน</dt>
+                <dd id="view-symptoms" data-i18n="clinic.dd_symptoms">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_onset_sev">ระยะเวลาเริ่มเป็นและความรุนแรง</dt>
+                <dd id="view-onset-severity" data-i18n="clinic.dd_onset_sev">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_details">รายละเอียดเพิ่มเติมจากผู้ป่วย</dt>
+                <dd id="view-details" data-i18n="clinic.dd_details">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+              <div class="data-list__row">
+                <dt data-i18n="clinic.dt_follow_up">คำตอบจากคำถามติดตามอาการ (Follow-up Answers)</dt>
+                <dd id="view-follow-up" data-i18n="clinic.no_selection_placeholder">กรุณาเลือกรายงานด้านบน</dd>
+              </div>
+            </dl>
+            <p id="view-multi-symptom-note" class="multi-symptom-note" data-i18n="clinic.multi_symptom_note" hidden>
+              หมายเหตุ: รายงานนี้มีหลายอาการที่ใช้ช่วงเวลาเริ่มเป็นและระดับความรุนแรงชุดเดียวกันจากแบบฟอร์ม
+            </p>
+          </div>
+        </section>
+
+        <section class="card clinical-card clinical-card--ai" aria-label="AI-Generated Summary">
+          <div class="card__header">
+            <div class="card__title-group">
+              <h2 data-i18n="clinic.sec4_title">สรุปข้อมูลโดย AI (Clinical Summary)</h2>
+              <p class="card__subtitle card__subtitle--compact" data-i18n-html="clinic.sec4_sub">
+                สรุปอัตโนมัติเพื่อช่วยทบทวนข้อมูลเท่านั้น ไม่วินิจฉัย ADRs และไม่แนะนำการปรับยา
+              </p>
+            </div>
+            <span id="sec4-badge" class="badge badge--summary" data-i18n="clinic.sec4_badge">ยังไม่ได้ดำเนินการ</span>
+          </div>
+          <div id="view-ai-summary" class="summary-cards-wrap">
+            <div class="inset-panel">
+              <p data-i18n="clinic.ai_summary_placeholder">
+                กรุณาเลือกรายงานด้านบนเพื่อสร้างสรุปข้อมูลเบื้องต้นสำหรับคลินิก (ไม่ใช่การวินิจฉัย)
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. Clinician Assessment (Strictly Separated) -->
+      <section class="card clinician-assessment-card" aria-label="Clinical Assessment">
+        <div class="card__header">
+          <div class="card__title-group">
+            <h2 data-i18n="clinic.sec5_title">การประเมินทางคลินิก (Clinical Assessment)</h2>
+            <p class="card__subtitle card__subtitle--compact" data-i18n="clinic.sec5_sub">
+              แยกส่วนออกจากข้อมูลผู้ป่วยและสรุปจาก AI โดยเด็ดขาด สำหรับบุคลากรทางการแพทย์ที่มีคุณวุฒิเท่านั้น
+            </p>
+          </div>
+          <span class="badge badge--clinician" data-i18n="clinic.sec5_badge">สำหรับบุคลากรทางการแพทย์เท่านั้น</span>
+        </div>
+        <form id="clinician-assessment-form" class="clinician-form-grid">
+          <div class="field-group">
+            <label class="field-label" for="review-status" data-i18n="clinic.review_status_label">สถานะการทบทวน</label>
+            <select id="review-status" name="review_status">
+              <option value="pending" data-i18n="clinic.review_pending">รอการทบทวนโดยบุคลากรทางการแพทย์ (Pending Clinician Review)</option>
+              <option value="reviewed" data-i18n="clinic.review_reviewed">ทบทวนโดยบุคลากรทางการแพทย์แล้ว (Reviewed by Clinician)</option>
+              <option value="follow_up_scheduled" data-i18n="clinic.review_followup">นัดหมายติดตามอาการเพิ่มเติม (Follow-up Scheduled)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clinician-notes" data-i18n="clinic.notes_label">บันทึกการประเมินทางคลินิก (Clinician Assessment Notes)</label>
+            <textarea
+              id="clinician-notes"
+              name="clinician_notes"
+              rows="3"
+              cols="50"
+              placeholder="บันทึกผลการประเมินของบุคลากรทางการแพทย์ (แยกจากสรุปของ AI)..."
+              data-i18n-placeholder="clinic.notes_placeholder"
+            ></textarea>
+          </div>
+          <div class="clinician-form-actions">
+            <button type="button" class="btn btn--secondary" disabled data-i18n="clinic.save_assessment_btn">
+              บันทึกการประเมิน (เปิดใช้งานในขั้นตอนถัดไป)
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 5. Agent Inspector (Collapsed by default so it doesn't compete with clinical data) -->
+      <section id="agent-inspector" class="card inspector-section" aria-label="Agent Inspector (Read-Only)">
+        <details class="inspector-outer">
+          <summary class="inspector-outer__summary">
+            <span class="inspector-outer__title-wrap">
+              <span class="inspector-outer__title" data-i18n="inspector.title">Agent Inspector (แผงสาธิตแบบอ่านอย่างเดียว)</span>
+              <span class="inspector-outer__sub" data-i18n="inspector.sub">รายละเอียดเชิงเทคนิคของ AI Agent สำหรับการศึกษา — คลิกเพื่อเปิดดู</span>
+            </span>
+            <span class="badge badge--summary" data-i18n="inspector.badge">อ่านอย่างเดียว (Read-Only)</span>
+          </summary>
+
+          <div class="inspector-accordion">
+            <details class="inspector-item">
+              <summary data-i18n="inspector.prompt_sum">1. Prompt — คำสั่งและข้อกำหนดความปลอดภัยที่มอบให้ AI Agent</summary>
+              <pre id="inspector-prompt" data-i18n="inspector.prompt_pre">คำสั่งหลักและข้อจำกัดความปลอดภัยที่กำหนดใน agent/AGENTS.md (ใช้ข้อมูลจำลองเท่านั้น, ห้ามวินิจฉัย ADRs, ห้ามแนะนำให้หยุดยา 2HRZE/4HR, ห้ามสร้างเกณฑ์ความปลอดภัยเอง) จะแสดงที่นี่</pre>
+            </details>
+
+            <details class="inspector-item">
+              <summary data-i18n="inspector.context_sum">2. Context — ข้อมูลบริบทที่ส่งให้ AI Agent</summary>
+              <pre id="inspector-context" data-i18n="inspector.context_pre">รหัสผู้ป่วยจำลอง ระยะการรักษา (2HRZE/4HR) ข้อมูลรายงานอาการของผู้ป่วย และเอกสารอ้างอิงที่อนุมัติจาก Knowledge Base จะแสดงที่นี่</pre>
+            </details>
+
+            <details class="inspector-item">
+              <summary data-i18n="inspector.skills_sum">3. Skills — ทักษะการทำงานที่ AI Agent สามารถทำได้</summary>
+              <pre id="inspector-skills" data-i18n="inspector.skills_pre">ทักษะ (Skills) ที่ออกแบบไว้:
+- agent/skills/symptom-intake/SKILL.md (ซักประวัติอาการ)
+- agent/skills/safety-check/SKILL.md (ตรวจเกณฑ์ความปลอดภัย)
+- agent/skills/clinical-summary/SKILL.md (สรุปข้อมูลสำหรับคลินิก)</pre>
+            </details>
+
+            <details class="inspector-item">
+              <summary data-i18n="inspector.tools_sum">4. Tools — เครื่องมือที่ AI Agent เรียกใช้ได้</summary>
+              <pre id="inspector-tools" data-i18n="inspector.tools_pre">เครื่องมือ (Tools) ที่ออกแบบไว้:
+- save_symptom_report (พัฒนาแล้วใน js/save-symptom-report.js)
+- check_safety_rules (เอกสารออกแบบ: agent/tools/check-safety-rules.md — รอพัฒนา)
+- generate_clinical_summary (เอกสารออกแบบ: agent/tools/generate-clinical-summary.md — รอพัฒนา)</pre>
+            </details>
+
+            <details class="inspector-item">
+              <summary data-i18n="inspector.workflow_sum">5. Agent Workflow — ขั้นตอนการซักประวัติอาการและสรุปผลทางคลินิก</summary>
+              <pre id="inspector-workflow" data-i18n="inspector.workflow_pre">ซักประวัติอาการ (Symptom Intake) -&gt; บันทึกรายงาน (Save Symptom Report) -&gt; ตรวจความปลอดภัย (Safety Check) -&gt; สรุปข้อมูลทางคลินิก (Generate Clinical Summary) -&gt; รอการทบทวนโดยบุคลากรทางการแพทย์ (Healthcare Professional Review)</pre>
+            </details>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer.text">
+      TB Care Connect · ต้นแบบเพื่อการศึกษาของนักศึกษาเภสัชศาสตร์ · ข้อมูลจำลองเท่านั้น
+    </div>
+  </footer>
+
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/save-symptom-report.js"></script>
+  <script defer src="js/check-safety-rules.js"></script>
+  <script defer src="js/generate-clinical-summary.js"></script>
+  <script defer src="js/clinic-dashboard.js"></script>
+</body>
+</html>

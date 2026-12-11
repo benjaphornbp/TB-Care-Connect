@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TB Care Connect — หน้าหลัก</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-title-key="title.home">
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container site-nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">TB</span>
+        <span class="brand__text" data-i18n="nav.brand">TB Care Connect</span>
+      </a>
+      <div class="nav-actions">
+        <div class="nav-links">
+          <a class="nav-link nav-link--active" href="index.html" data-i18n="nav.home">หน้าหลัก</a>
+          <a class="nav-link" href="patient.html" data-i18n="nav.patient">พอร์ทัลผู้ป่วย</a>
+          <a class="nav-link" href="clinic-dashboard.html" data-i18n="nav.clinic">แดชบอร์ดคลินิก</a>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="ตัวเลือกภาษา">
+          <button type="button" class="lang-btn lang-btn--active" data-lang-switch="th" aria-pressed="true">TH</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="hero-header-flex">
+        <div class="hero-header-copy">
+          <span class="eyebrow" data-i18n="home.eyebrow">ดูแลผู้ป่วยวัณโรค · สูตรยา 2HRZE / 4HR</span>
+          <h1 data-i18n="home.h1">บันทึกอาการประจำวัน ง่าย สบายใจ และปลอดภัย</h1>
+          <p class="page-header__lead" data-i18n="home.lead">
+            พื้นที่ช่วยให้ผู้ป่วยบอกเล่าอาการระหว่างทานยาวัณโรคได้ง่ายขึ้น และช่วยให้ทีมแพทย์-เภสัชกรทบทวนข้อมูลได้สะดวก
+          </p>
+        </div>
+        <div class="hero-badge-illus" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 54s-19-11.5-19-25.5A10.5 10.5 0 0 1 32 21a10.5 10.5 0 0 1 19 7.5C51 42.5 32 54 32 54z" fill="#e8f1eb"/>
+            <path d="M32 27v12M26 33h12" stroke="#2b5440" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="notice-banner" aria-label="Educational Safety Notice">
+        <p class="notice-banner__title" data-i18n="home.notice_title">ต้นแบบเพื่อการศึกษาเท่านั้น (ข้อมูลจำลอง)</p>
+        <p data-i18n="home.notice_short">
+          ระบบนี้ใช้ข้อมูลจำลองเพื่อการเรียนรู้ ไม่ใช่วินิจฉัยโรค และไม่แนะนำให้หยุดยาเอง
+        </p>
+        <details class="read-more-toggle">
+          <summary class="read-more-toggle__summary" data-i18n="common.read_more">อ่านเพิ่มเติม (รายละเอียดความปลอดภัย)</summary>
+          <div class="read-more-toggle__body" data-i18n-html="home.notice_body">
+            แอปพลิเคชันนี้ใช้ <strong>ข้อมูลผู้ป่วยจำลองเท่านั้น</strong> เพื่อการศึกษาด้านเภสัชกรรมและการสาธิตการทำงานของ AI Agent ไม่ใช่ระบบช่วยตัดสินใจทางคลินิก ไม่ทำการวินิจฉัยอาการไม่พึงประสงค์จากยา (ADRs) และไม่แนะนำให้ผู้ป่วยหยุดหรือปรับเปลี่ยนยาวัณโรค
+          </div>
+        </details>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <section class="portal-grid" aria-label="Choose a Portal">
+        <article class="card card--elevated portal-card">
+          <div>
+            <div class="portal-card__head">
+              <div class="portal-icon-badge portal-icon-badge--patient" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <div>
+                <p class="portal-card__tag" data-i18n="home.patient_tag">สำหรับผู้ป่วย (ข้อมูลจำลอง)</p>
+                <h2 data-i18n="home.patient_title">พอร์ทัลผู้ป่วย</h2>
+              </div>
+            </div>
+            <p data-i18n="home.patient_desc">
+              แจ้งอาการที่พบได้ง่าย ๆ ทีละขั้นตอน ด้วยภาษาที่เข้าใจง่ายและเป็นมิตร
+            </p>
+            <ul class="portal-card__list">
+              <li data-i18n="home.patient_b1">เลือกอาการจากไอคอนที่เข้าใจง่าย</li>
+              <li data-i18n="home.patient_b2">ระบุเวลาเริ่มเป็นและระดับความรุนแรง</li>
+              <li data-i18n="home.patient_b3">บันทึกข้อมูลจำลองในเครื่องของคุณเท่านั้น</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn btn--primary" href="patient.html" data-i18n="home.patient_btn">เริ่มบันทึกอาการ</a>
+          </div>
+        </article>
+
+        <article class="card card--elevated portal-card">
+          <div>
+            <div class="portal-card__head">
+              <div class="portal-icon-badge portal-icon-badge--clinic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                  <circle cx="20" cy="10" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <p class="portal-card__tag" data-i18n="home.clinic_tag">สำหรับบุคลากรทางการแพทย์</p>
+                <h2 data-i18n="home.clinic_title">แดชบอร์ดคลินิก</h2>
+              </div>
+            </div>
+            <p data-i18n="home.clinic_desc">
+              ทบทวนอาการผู้ป่วย ผลตรวจเกณฑ์ความปลอดภัย และสรุปข้อมูลอย่างเป็นระบบ
+            </p>
+            <ul class="portal-card__list">
+              <li data-i18n="home.clinic_b1">แยกข้อมูลผู้ป่วยและสรุป AI ออกจากกันชัดเจน</li>
+              <li data-i18n="home.clinic_b2">เน้นสถานะความปลอดภัยและการทบทวนโดยแพทย์</li>
+              <li data-i18n="home.clinic_b3">มี Agent Inspector แบบอ่านอย่างเดียว</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn btn--secondary" href="clinic-dashboard.html" data-i18n="home.clinic_btn">เข้าสู่แดชบอร์ดคลินิก</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="workflow-strip" aria-label="How TB Care Connect Works">
+        <h2 data-i18n="home.workflow_title">ขั้นตอนการดูแลติดตามอาการ</h2>
+        <ol class="workflow-steps">
+          <li class="workflow-step">
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </div>
+            <span class="workflow-step__num" data-i18n="home.step1_num">ขั้นตอน 01</span>
+            <strong data-i18n="home.step1_title">บันทึกอาการ</strong>
+            <span data-i18n="home.step1_desc">เลือกอาการ เวลาเริ่มเป็น และความรุนแรง</span>
+          </li>
+          <li class="workflow-step">
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <span class="workflow-step__num" data-i18n="home.step2_num">ขั้นตอน 02</span>
+            <strong data-i18n="home.step2_title">เก็บประวัติ</strong>
+            <span data-i18n="home.step2_desc">บันทึกรายงานพร้อมเวลาในเครื่อง</span>
+          </li>
+          <li class="workflow-step">
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <span class="workflow-step__num" data-i18n="home.step3_num">ขั้นตอน 03</span>
+            <strong data-i18n="home.step3_title">ตรวจเกณฑ์ความปลอดภัย</strong>
+            <span data-i18n="home.step3_desc">เทียบตามเกณฑ์ที่ผ่านการทบทวนแล้ว</span>
+          </li>
+          <li class="workflow-step">
+            <div class="step-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <span class="workflow-step__num" data-i18n="home.step4_num">ขั้นตอน 04</span>
+            <strong data-i18n="home.step4_title">ทบทวนโดยคลินิก</strong>
+            <span data-i18n="home.step4_desc">แพทย์และเภสัชกรประเมินผลอย่างเป็นระบบ</span>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer.text">
+      TB Care Connect · ต้นแบบเพื่อการศึกษาของนักศึกษาเภสัชศาสตร์ · ข้อมูลจำลองเท่านั้น
+    </div>
+  </footer>
+
+  <script defer src="js/i18n.js"></script>
+</body>
+</html>

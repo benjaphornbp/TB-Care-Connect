@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TB Care Connect — พอร์ทัลผู้ป่วย</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-title-key="title.patient">
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container site-nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">TB</span>
+        <span class="brand__text" data-i18n="nav.brand">TB Care Connect</span>
+      </a>
+      <div class="nav-actions">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html" data-i18n="nav.home">หน้าหลัก</a>
+          <a class="nav-link nav-link--active" href="patient.html" data-i18n="nav.patient">พอร์ทัลผู้ป่วย</a>
+          <a class="nav-link" href="clinic-dashboard.html" data-i18n="nav.clinic">แดชบอร์ดคลินิก</a>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="ตัวเลือกภาษา">
+          <button type="button" class="lang-btn lang-btn--active" data-lang-switch="th" aria-pressed="true">TH</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container container--narrow">
+      <div class="hero-header-flex">
+        <div class="hero-header-copy">
+          <span class="eyebrow" data-i18n="patient.eyebrow">พอร์ทัลผู้ป่วย · ข้อมูลจำลอง</span>
+          <h1 data-i18n="patient.h1">เช็กอาการประจำวัน (Daily Check-in)</h1>
+          <p class="page-header__lead" data-i18n="patient.lead">
+            บันทึกอาการระหว่างทานยาวัณโรค (2HRZE/4HR) ได้ทุกวันด้วยรหัสผู้ป่วยจำลองเดิม
+          </p>
+        </div>
+        <div class="hero-badge-illus" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="14" width="40" height="38" rx="10" fill="#e8f1eb"/>
+            <line x1="22" y1="8" x2="22" y2="18"/>
+            <line x1="42" y1="8" x2="42" y2="18"/>
+            <line x1="12" y1="26" x2="52" y2="26"/>
+            <path d="M32 45s-7-4.5-7-9.5a4 4 0 0 1 7-2.5 4 4 0 0 1 7 2.5c0 5-7 9.5-7 9.5z" fill="#ffffff" stroke="#2b5440"/>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="notice-banner" aria-label="Educational Prototype Notice">
+        <p class="notice-banner__title" data-i18n="patient.notice_title">ข้อควรทราบ (ระบบจำลองเพื่อการศึกษา)</p>
+        <p data-i18n="patient.notice_short">
+          ข้อมูลจะเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ได้ส่งไปคลินิกจริง และห้ามหยุดยาเองนะคะ
+        </p>
+        <details class="read-more-toggle">
+          <summary class="read-more-toggle__summary" data-i18n="common.read_more">อ่านเพิ่มเติม (รายละเอียดความปลอดภัย)</summary>
+          <div class="read-more-toggle__body" data-i18n-html="patient.notice_body">
+            <strong>ต้นแบบเพื่อการศึกษาเท่านั้น:</strong> หน้านี้ใช้ข้อมูลจำลองเพื่อสาธิตโครงงานนักศึกษา ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น (<code>localStorage</code>) และ<strong>ไม่มีการส่งข้อมูลไปยังคลินิกจริง</strong> ไม่สามารถใช้แทนคำแนะนำทางการแพทย์ ไม่วินิจฉัยอาการไม่พึงประสงค์จากยา (ADRs) และจะไม่แนะนำให้คุณหยุดหรือเปลี่ยนยาวัณโรคด้วยตนเอง
+          </div>
+        </details>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container container--narrow">
+      <form id="symptom-form" class="form-stack">
+        <fieldset class="form-fieldset">
+          <legend>
+            <span class="fieldset-legend-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span data-i18n="patient.step1_legend">ขั้นตอนที่ 1 · ข้อมูลผู้ป่วยและยาที่ทาน</span>
+            </span>
+          </legend>
+          <p class="step-hint" data-i18n="patient.step1_hint">
+            เลือกรหัสผู้ป่วยจำลองและระยะการรักษาปัจจุบันของคุณ
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="patient-id" data-i18n="patient.patient_id_label">รหัสผู้ป่วยจำลอง</label>
+            <select id="patient-id" name="patient_id" required>
+              <option value="DEMO-PT-001" data-i18n="patient.pt_1">DEMO-PT-001 (ผู้ป่วยจำลองผู้ใหญ่ รายที่ 1)</option>
+              <option value="DEMO-PT-002" data-i18n="patient.pt_2">DEMO-PT-002 (ผู้ป่วยจำลองผู้ใหญ่ รายที่ 2)</option>
+              <option value="DEMO-PT-003" data-i18n="patient.pt_3">DEMO-PT-003 (ผู้ป่วยจำลองผู้ใหญ่ รายที่ 3)</option>
+            </select>
+            <p class="field-help" data-i18n="patient.patient_id_help">เพื่อความปลอดภัยทางการศึกษา ระบบนี้ใช้เฉพาะรหัสจำลองเท่านั้น</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="treatment-phase" data-i18n="patient.phase_label">ระยะการรักษาวัณโรค (สูตร 2HRZE / 4HR)</label>
+            <select id="treatment-phase" name="treatment_phase" required>
+              <option value="" data-i18n="patient.phase_placeholder">-- กรุณาเลือกระยะการรักษา --</option>
+              <option value="2HRZE" data-i18n="patient.phase_2hrze">ระยะเข้มข้น (Intensive Phase) — 2HRZE (2 เดือนแรก)</option>
+              <option value="4HR" data-i18n="patient.phase_4hr">ระยะต่อเนื่อง (Continuation Phase) — 4HR (เดือนที่ 3 ถึง 6)</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-fieldset">
+          <legend>
+            <span class="fieldset-legend-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+              <span data-i18n="patient.step2_legend">ขั้นตอนที่ 2 · วันนี้มีอาการอะไรบ้าง?</span>
+            </span>
+          </legend>
+          <p class="step-hint" data-i18n="patient.step2_hint">
+            แตะเลือกอาการทั้งหมดที่คุณรู้สึกได้ในตอนนี้ (เลือกได้มากกว่า 1 ข้อ)
+          </p>
+
+          <ul class="symptom-list">
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="nausea_or_vomiting" />
+                <span class="symptom-icon-badge symptom-icon-badge--sage" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2-3 4-3 6 0s4 3 6 0 4-3 4 0"/><circle cx="12" cy="12" r="9"/></svg>
+                </span>
+                <span data-i18n="patient.sym_nausea">คลื่นไส้ หรืออาเจียน</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="loss_of_appetite" />
+                <span class="symptom-icon-badge symptom-icon-badge--amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg>
+                </span>
+                <span data-i18n="patient.sym_appetite">เบื่ออาหาร ทานได้น้อย</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="yellow_eyes_or_skin" />
+                <span class="symptom-icon-badge symptom-icon-badge--amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span data-i18n="patient.sym_jaundice">ตาเหลือง หรือตัวเหลือง</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="dark_urine" />
+                <span class="symptom-icon-badge symptom-icon-badge--amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </span>
+                <span data-i18n="patient.sym_urine">ปัสสาวะสีเข้ม</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="skin_rash_or_itching" />
+                <span class="symptom-icon-badge symptom-icon-badge--pink" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="10" r="1.5"/><circle cx="15" cy="9" r="1.5"/><circle cx="12" cy="15" r="1.5"/><circle cx="12" cy="12" r="9"/></svg>
+                </span>
+                <span data-i18n="patient.sym_rash">ผื่นขึ้น หรือคันตามตัว</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="vision_changes" />
+                <span class="symptom-icon-badge symptom-icon-badge--sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><line x1="4" y1="20" x2="20" y2="4"/></svg>
+                </span>
+                <span data-i18n="patient.sym_vision">ตามัว หรือมองแยกสีลำบาก</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="tingling_hands_or_feet" />
+                <span class="symptom-icon-badge symptom-icon-badge--lavender" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a6 6 0 0 0 12 0v-3a2 2 0 0 0-4 0"/></svg>
+                </span>
+                <span data-i18n="patient.sym_tingling">ชา หรือซ่าที่มือและเท้า</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="joint_pain" />
+                <span class="symptom-icon-badge symptom-icon-badge--pink" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <span data-i18n="patient.sym_joint">ปวดข้อ หรือเมื่อยตามข้อ</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="fatigue" />
+                <span class="symptom-icon-badge symptom-icon-badge--sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="10" x2="6" y2="14"/></svg>
+                </span>
+                <span data-i18n="patient.sym_fatigue">อ่อนเพลีย ไม่มีแรง</span>
+              </label>
+            </li>
+            <li>
+              <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="other" />
+                <span class="symptom-icon-badge symptom-icon-badge--sage" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </span>
+                <span data-i18n="patient.sym_other">อาการอื่น ๆ (ระบุเพิ่มด้านล่าง)</span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="form-fieldset">
+          <legend>
+            <span class="fieldset-legend-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span data-i18n="patient.step3_legend">ขั้นตอนที่ 3 · เวลาที่เริ่มเป็น &amp; ความรุนแรง</span>
+            </span>
+          </legend>
+          <p class="step-hint" data-i18n="patient.step3_hint">
+            บอกเราว่าอาการเริ่มเมื่อไหร่ และรบกวนชีวิตประจำวันมากน้อยแค่ไหน
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="symptom-onset" data-i18n="patient.onset_label">ระยะเวลาที่เริ่มมีอาการ (Symptom Onset)</label>
+            <select id="symptom-onset" name="symptom_onset" required>
+              <option value="" data-i18n="patient.onset_placeholder">-- เลือกช่วงเวลาที่เริ่มมีอาการ --</option>
+              <option value="today" data-i18n="patient.onset_today">เริ่มมีอาการวันนี้</option>
+              <option value="1_2_days" data-i18n="patient.onset_1_2">1 ถึง 2 วันที่ผ่านมา</option>
+              <option value="3_7_days" data-i18n="patient.onset_3_7">3 ถึง 7 วันที่ผ่านมา</option>
+              <option value="over_1_week" data-i18n="patient.onset_over_1w">มากกว่า 1 สัปดาห์ที่ผ่านมา</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="symptom-severity" data-i18n="patient.severity_label">ระดับความรุนแรงของอาการ (Severity)</label>
+            <select id="symptom-severity" name="symptom_severity" required>
+              <option value="" data-i18n="patient.severity_placeholder">-- เลือกระดับความรุนแรง --</option>
+              <option value="mild" data-i18n="patient.severity_mild">เล็กน้อย (รู้สึกได้ แต่ยังทำกิจวัตรประจำวันได้ปกติ)</option>
+              <option value="moderate" data-i18n="patient.severity_moderate">ปานกลาง (ไม่สบายตัว และรบกวนกิจวัตรบางอย่าง)</option>
+              <option value="severe" data-i18n="patient.severity_severe">รุนแรง (รบกวนการใช้ชีวิตประจำวันอย่างมาก)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="additional-details" data-i18n="patient.details_label">รายละเอียดเพิ่มเติม (ไม่บังคับ — เล่าด้วยภาษาของคุณเอง)</label>
+            <textarea
+              id="additional-details"
+              name="additional_details"
+              rows="4"
+              cols="50"
+              placeholder="ตัวอย่าง: มักคลื่นไส้หลังรับประทานยาตอนเช้าประมาณ 1 ชั่วโมง หรืออาการเริ่มไม่พร้อมกัน..."
+              data-i18n-placeholder="patient.details_placeholder"
+            ></textarea>
+            <p class="field-help" data-i18n="patient.details_help">
+              หากเลือกมากกว่า 1 อาการ สามารถระบุเพิ่มเติมได้ว่าแต่ละอาการเริ่มวันใดบ้าง
+            </p>
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit" class="btn btn--primary btn--large" data-i18n="patient.submit_btn">ส่งรายงานอาการ</button>
+          <div id="form-status" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer.text">
+      TB Care Connect · ต้นแบบเพื่อการศึกษาของนักศึกษาเภสัชศาสตร์ · ข้อมูลจำลองเท่านั้น
+    </div>
+  </footer>
+
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/save-symptom-report.js"></script>
+  <script defer src="js/patient-portal.js"></script>
+</body>
+</html>

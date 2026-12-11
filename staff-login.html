@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TB Care Connect — เข้าสู่ระบบบุคลากร (จำลอง)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-title-key="title.staff_login">
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="container site-nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">TB</span>
+        <span class="brand__text" data-i18n="nav.brand">TB Care Connect</span>
+      </a>
+      <div class="nav-actions">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html" data-i18n="nav.home">หน้าหลัก</a>
+          <a class="nav-link" href="patient.html" data-i18n="nav.patient">พอร์ทัลผู้ป่วย</a>
+          <a class="nav-link nav-link--active" href="clinic-dashboard.html" data-i18n="nav.clinic">แดชบอร์ดคลินิก</a>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="ตัวเลือกภาษา">
+          <button type="button" class="lang-btn lang-btn--active" data-lang-switch="th" aria-pressed="true">TH</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container container--narrow">
+      <div class="hero-header-flex">
+        <div class="hero-header-copy">
+          <span class="eyebrow" data-i18n="auth.eyebrow">สำหรับบุคลากรคลินิก · โหมดสาธิต</span>
+          <h1 data-i18n="auth.h1">เข้าสู่ระบบบุคลากร (จำลอง)</h1>
+          <p class="page-header__lead" data-i18n="auth.lead">
+            เลือกบัญชีสาธิตสำหรับเภสัชกรหรือแพทย์ เพื่อเข้าดูแดชบอร์ดคลินิก
+          </p>
+        </div>
+        <div class="hero-badge-illus" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="24" r="10" fill="#e8f1eb"/>
+            <path d="M16 52a16 16 0 0 1 32 0" fill="#e8f1eb"/>
+            <path d="M32 39v8M28 43h8" stroke="#2b5440" stroke-width="2.6"/>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="notice-banner" aria-label="Educational Prototype Notice">
+        <p class="notice-banner__title" data-i18n="auth.notice_title">ระบบสาธิตเพื่อการศึกษาเท่านั้น</p>
+        <p data-i18n="auth.notice_short">
+          ใช้บัญชีจำลองด้านล่างเพื่อเข้าดูแดชบอร์ด (ห้ามกรอกรหัสผ่านจริงนะคะ)
+        </p>
+        <details class="read-more-toggle">
+          <summary class="read-more-toggle__summary" data-i18n="common.read_more">อ่านเพิ่มเติม (รายละเอียดความปลอดภัย)</summary>
+          <div class="read-more-toggle__body" data-i18n-html="auth.notice_body">
+            <strong>ไม่ใช่ระบบยืนยันตัวตนที่มีความปลอดภัยจริง:</strong> หน้านี้ใช้บัญชีสาธิตจำลองและเก็บสถานะไว้ชั่วคราวใน <code>sessionStorage</code> ของเบราว์เซอร์เพื่อการศึกษาเท่านั้น ห้ามกรอกชื่อหรือรหัสผ่านจริง และพอร์ทัลผู้ป่วยยังเปิดใช้งานได้โดยไม่ต้องเข้าสู่ระบบ
+          </div>
+        </details>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container container--narrow login-stack">
+      <section class="card card--elevated" aria-label="Demo Staff Sign In">
+        <div class="card__header">
+          <h2 data-i18n="auth.form_title">เข้าสู่ระบบแดชบอร์ดคลินิก</h2>
+          <span class="badge badge--clinician" data-i18n="clinic.sec5_badge">สำหรับบุคลากรทางการแพทย์เท่านั้น</span>
+        </div>
+        <p class="card__subtitle" data-i18n="auth.form_sub">
+          เลือกบทบาทและกรอกชื่อผู้ใช้กับรหัสผ่านสำหรับบัญชีจำลอง
+        </p>
+
+        <form id="staff-login-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="staff-role" data-i18n="auth.role_label">บทบาทบุคลากร (Staff Role)</label>
+            <select id="staff-role" name="role" required>
+              <option value="pharmacist" data-i18n="auth.role_pharmacist">เภสัชกร (Pharmacist)</option>
+              <option value="doctor" data-i18n="auth.role_doctor">แพทย์ (Doctor)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="staff-username" data-i18n="auth.username_label">ชื่อผู้ใช้จำลอง (Demo Username)</label>
+            <input
+              type="text"
+              id="staff-username"
+              name="username"
+              autocomplete="username"
+              placeholder="เช่น pharmacist หรือ doctor"
+              data-i18n-placeholder="auth.username_placeholder"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="staff-password" data-i18n="auth.password_label">รหัสผ่านจำลอง (Demo Password)</label>
+            <input
+              type="password"
+              id="staff-password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="กรอกรหัสผ่านสาธิต"
+              data-i18n-placeholder="auth.password_placeholder"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--large" data-i18n="auth.login_btn">
+            เข้าสู่ระบบแดชบอร์ดคลินิก
+          </button>
+
+          <div id="login-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Synthetic Demo Credentials">
+        <div class="card__header">
+          <h2 data-i18n="auth.demo_title">บัญชีสาธิตจำลอง (Synthetic Demo Accounts)</h2>
+          <span class="badge badge--summary">Demo Only</span>
+        </div>
+        <p class="card__subtitle" data-i18n="auth.demo_sub">
+          ใช้ข้อมูลจำลองด้านล่างเพื่อทดสอบการเข้าสู่ระบบในฐานะเภสัชกรหรือแพทย์
+        </p>
+
+        <div class="demo-accounts-grid">
+          <article class="demo-account-card">
+            <div>
+              <h3 data-i18n="auth.demo_pharm_title">บัญชีจำลอง: เภสัชกร (Pharmacist)</h3>
+              <p><span data-i18n="auth.demo_user_label">ชื่อผู้ใช้:</span> <code>pharmacist</code></p>
+              <p><span data-i18n="auth.demo_pass_label">รหัสผ่าน:</span> <code>tbcare-demo</code></p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" data-demo-fill="pharmacist" data-i18n="auth.demo_fill_pharm">
+              กรอกข้อมูลเภสัชกรจำลอง
+            </button>
+          </article>
+
+          <article class="demo-account-card">
+            <div>
+              <h3 data-i18n="auth.demo_doc_title">บัญชีจำลอง: แพทย์ (Doctor)</h3>
+              <p><span data-i18n="auth.demo_user_label">ชื่อผู้ใช้:</span> <code>doctor</code></p>
+              <p><span data-i18n="auth.demo_pass_label">รหัสผ่าน:</span> <code>tbcare-demo</code></p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" data-demo-fill="doctor" data-i18n="auth.demo_fill_doc">
+              กรอกข้อมูลแพทย์จำลอง
+            </button>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer.text">
+      TB Care Connect · ต้นแบบเพื่อการศึกษาของนักศึกษาเภสัชศาสตร์ · ข้อมูลจำลองเท่านั้น
+    </div>
+  </footer>
+
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/staff-auth.js"></script>
+</body>
+</html>
