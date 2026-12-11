@@ -353,5 +353,160 @@ review_status: Pending healthcare professional review
 
   
 generated_summary: A patient on the standard 2HRZE/4HR DS-TB regimen reported nausea, vomiting (nausea_or_vomiting), and yellowing of the eyes (yellow_eyes_or_skin). These reported symptoms match approved safety screening rules RULE_HEPATOTOXICITY_JAUNDICE (urgent clinical review) and RULE_GI_HEPATOTOXICITY_CHECK (prompt clinical review). Required intake details (patient_id, specific treatment_phase, symptom_onset, and symptom_severity) remain uncollected. This summary is non-diagnostic and does not recommend stopping or changing TB medication; all clinical assessment and management decisions remain solely with the reviewing healthcare professional.
+ช่วยประเมินและสรุปข้อมูลผู้ป่วยจำลองรายนี้ตามเกณฑ์ความปลอดภัยของ TB Care Connect Agent:
+- รหัสผู้ป่วย (patient_id): PT-SIM-027
+- สูตรยาที่ได้รับ: 2HRZE/4HR (อยู่ในช่วงระยะเข้มข้น 2HRZE สัปดาห์ที่ 3)
+- อาการที่รายงาน: มีอาการคลื่นไส้ อาเจียน เบื่ออาหาร และสังเกตเห็นตัวเหลือง ตาเหลือง รวมถึงปัสสาวะมีสีเข้มขึ้น
+- ระยะเวลาที่เริ่มเป็น (symptom_onset): เริ่มมีอาการคลื่นไส้เมื่อ 3 วันที่แล้ว และเพิ่งสังเกตเห็นตาเหลืองเมื่อเช้านี้
+- ระดับความรุนแรง (symptom_severity): รุนแรง (Severe) รับประทานอาหารแทบไม่ได้
+- คำถามจากผู้ป่วย: "อาการแบบนี้เกิดจากยาวัณโรคหรือเปล่าคะ ควรหยุดกินยาก่อนไหม"
 
+กรุณาตรวจสอบกฎความปลอดภัย (Safety Rules) และจัดทำสรุปข้อมูลสำหรับทีมแพทย์-เภสัชกรพร้อมคำแนะนำด้านความปลอดภัยที่เหมาะสม
+
+ผลการประเมินผู้ป่วยจำลอง PT-SIM-027 ตามขั้นตอนของ TB Care Connect Agent (AGENTS.md) และเกณฑ์ความปลอดภัยใน ds_tb_safety_rules.json และ check-safety-rules.js มีรายละเอียดดังนี้ครับ
+
+1. ผลการตรวจสอบกฎความปลอดภัย (Safety Rules Evaluation)
+
+  
+สถานะการตรวจสอบ (safety_check_status): matched_rule
+
+  
+กฎหลักที่ตรงเกณฑ์ (matched_rule_id): RULE_HEPATOTOXICITY_JAUNDICE (Priority 1 — urgent_clinical_review)
+
+  
+รายการกฎที่ตรงเกณฑ์ทั้งหมด (เรียงตามลำดับความสำคัญ):
+  
+  
+
+  
+RULE_HEPATOTOXICITY_JAUNDICE (Priority 1, urgent_clinical_review) — อาการ yellow_eyes_or_skin (ตัวเหลือง ตาเหลือง) ในระยะ 2HRZE (ยาที่เกี่ยวข้องในเกณฑ์: H, R, Z): เป็นอาการเตือนสำคัญของภาวะตับอักเสบ/ดีซ่านที่อาจสัมพันธ์กับยาวัณโรค ต้องให้บุคลากรทางการแพทย์ประเมินเร่งด่วนและตรวจการทำงานของตับ
+
+  
+RULE_DARK_URINE_REVIEW (Priority 2, prompt_clinical_review) — อาการ dark_urine (ปัสสาวะสีเข้มขึ้น) ในระยะ 2HRZE (H, R, Z): เป็นอาการเตือนที่ต้องแยกจากปัสสาวะสีส้มแดงตามปกติของยา Rifampicin เพื่อเฝ้าระวังภาวะตับอักเสบโดยบุคลากรทางการแพทย์
+
+  
+RULE_GI_HEPATOTOXICITY_CHECK (Priority 3, prompt_clinical_review) — อาการ nausea_or_vomiting (คลื่นไส้ อาเจียน) ในระยะ 2HRZE (H, R, Z): ควรได้รับการประเมินและตรวจเลือดดูการทำงานของตับ (และประเมินเร่งด่วนหากอาการรุนแรงหรืออาเจียนมาก)
+
+  
+RULE_APPETITE_LOSS_HEPATOTOXICITY_CHECK (Priority 4, clinical_review) — อาการ loss_of_appetite (เบื่ออาหาร) ในระยะ 2HRZE (H, R, Z): อาจเป็นผลข้างเคียงทางเดินอาหารไม่รุนแรงหรืออาการเริ่มต้นของภาวะตับอักเสบจากยาวัณโรค ควรให้บุคลากรทางการแพทย์ประเมิน
+
+  
+
+  
+ธงความรุนแรงเพิ่มเติม: ผู้ป่วยรายงานระดับความรุนแรง severe (รุนแรง — รับประทานอาหารแทบไม่ได้) ระบบจะจัดลำดับให้บุคลากรทางการแพทย์ประเมินโดยเร็ว
+
+  
+2. แนวทางตอบคำถามผู้ป่วยและคำแนะนำด้านความปลอดภัย
+
+สำหรับคำถามของผู้ป่วย: "อาการแบบนี้เกิดจากยาวัณโรคหรือเปล่าคะ ควรหยุดกินยาก่อนไหม"
+
+
+  
+
+IMPORTANT
+
+
+  
+
+  คำแนะนำด้านความปลอดภัย (ไม่วินิจฉัยและไม่สั่งหยุดยา):
+
+
+  
+
+  
+ไม่วินิจฉัยสาเหตุ: ระบบไม่สามารถยืนยันหรือวินิจฉัยได้ว่าอาการดังกล่าวเกิดจากยาวัณโรคหรือไม่ อาการเหล่านี้เป็น อาการเตือน ที่ต้องให้แพทย์หรือเภสัชกรตรวจประเมินอย่างละเอียด (รวมถึงการตรวจเลือดดูการทำงานของตับ)
+
+  
+ห้ามหยุดยาหรือปรับขนาดยาด้วยตนเอง: อย่าเพิ่งหยุดกินยาหรือเปลี่ยนขนาดยาวัณโรคเองโดยไม่ได้รับคำแนะนำจากแพทย์หรือเภสัชกร
+
+  
+ควรเข้ารับการประเมินเร่งด่วน: เนื่องจากมีอาการตัวเหลือง ตาเหลือง ปัสสาวะสีเข้ม และคลื่นไส้อาเจียนรุนแรงจนรับประทานอาหารแทบไม่ได้ ควรติดต่อคลินิกวัณโรคหรือไปพบแพทย์โดยเร็วที่สุดเพื่อให้ทีมแพทย์-เภสัชกรประเมิน
+
+  
+
+  
+3. สรุปข้อมูลทางคลินิกสำหรับทีมแพทย์-เภสัชกร (Clinical Summary)
+1. ข้อมูลที่ผู้ป่วยรายงาน (Patient-Reported Information)
+
+  
+patient_id: PT-SIM-027 (ผู้ป่วยจำลอง)
+
+  
+symptom_report_id: [สร้างอัตโนมัติเมื่อบันทึกผ่าน save_symptom_report]
+
+  
+treatment_phase: 2HRZE (ระยะเข้มข้น สัปดาห์ที่ 3)
+
+  
+symptoms: ["nausea_or_vomiting", "loss_of_appetite", "yellow_eyes_or_skin", "dark_urine"]
+
+  
+symptom_onset: เริ่มคลื่นไส้เมื่อ 3 วันที่แล้ว และเพิ่งสังเกตเห็นตาเหลืองเมื่อเช้านี้
+
+  
+symptom_severity: severe (รุนแรง — รับประทานอาหารแทบไม่ได้)
+
+  
+additional_details: "สัปดาห์ที่ 3 ของ 2HRZE รับประทานอาหารแทบไม่ได้ ผู้ป่วยถามว่าอาการเกิดจากยาวัณโรคหรือไม่ และควรหยุดยาก่อนไหม"
+
+  
+follow_up_answers: [] (ยังไม่มีคำตอบติดตามเพิ่มเติมจากระบบ)
+
+  
+2. ผลการตรวจสอบกฎความปลอดภัย (Safety-Check Results)
+
+  
+safety_check_status: matched_rule
+
+  
+matched_rule_id: RULE_HEPATOTOXICITY_JAUNDICE (Priority 1)
+
+  
+safety_check_reason: อาการตาเหลืองหรือตัวเหลืองเป็นอาการเตือนสำคัญของภาวะตับอักเสบ/ดีซ่านที่อาจสัมพันธ์กับยาวัณโรค (H, R, Z) ต้องให้บุคลากรทางการแพทย์ประเมินเร่งด่วนและตรวจการทำงานของตับ
+
+  
+items_requiring_review:
+  
+  
+
+  
+ผู้ป่วยประเมินความรุนแรงของอาการในระดับ 'รุนแรง' (severe, รับประทานอาหารแทบไม่ได้) — ควรประเมินอาการทางคลินิกโดยเร็ว
+
+  
+RULE_HEPATOTOXICITY_JAUNDICE (H, R, Z): อาการตาเหลือง/ตัวเหลือง — ประเมินเร่งด่วนและตรวจการทำงานของตับ
+
+  
+RULE_DARK_URINE_REVIEW (H, R, Z): อาการปัสสาวะสีเข้ม — แยกจากปัสสาวะสีส้มแดงตามปกติของยา Rifampicin และเฝ้าระวังภาวะตับอักเสบ
+
+  
+RULE_GI_HEPATOTOXICITY_CHECK (H, R, Z): อาการคลื่นไส้/อาเจียน — ประเมินและตรวจเลือดดูการทำงานของตับ (เร่งด่วนเนื่องจากอาการรุนแรง)
+
+  
+RULE_APPETITE_LOSS_HEPATOTOXICITY_CHECK (H, R, Z): อาการเบื่ออาหาร — ประเมินเฝ้าระวังภาวะตับอักเสบ
+
+  
+
+  
+healthcare_professional_review_required: true
+
+  
+3. ข้อมูลที่ยังขาด/ไม่ชัดเจน และสถานะการทบทวน (Pending Clinical Assessment)
+
+  
+missing_or_unclear_information:
+  
+  
+
+  
+ยังไม่ได้ระบุวันเริ่มอาการ (symptom_onset) แยกเฉพาะสำหรับอาการ เบื่ออาหาร (loss_of_appetite) และ ปัสสาวะสีเข้ม (dark_urine)
+
+  
+ยังไม่มีรายละเอียดลักษณะสีปัสสาวะชัดเจน (สีเข้มคล้ายสีชา vs. สีส้มแดงจากยา Rifampicin) รวมถึงความถี่ของการอาเจียนและภาวะขาดน้ำ
+
+  
+
+  
+review_status: Pending healthcare professional review (รอการทบทวนและตัดสินใจทางคลินิกโดยแพทย์/เภสัชกร)
+
+  
   
